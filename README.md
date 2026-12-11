@@ -14,3 +14,22 @@ No text — the heist reads at thumbnail size in two seconds.
 ## Run
 
 `python3 main.py` writes `/output/entry.png` (1024×1024 PNG).
+
+## How it is built
+
+100% code-rendered with the Python standard library only — a small
+deterministic scanline rasterizer (polygons, ellipses, thick lines,
+alpha spans) at 2× supersampling, downsampled and encoded as PNG with
+`zlib`. No image generators, no external assets, no randomness: every
+run produces the identical file.
+
+Composition follows the visual-judging lesson: one focal character
+filling most of the frame, one concrete action (masked cheese + loot
+sack + laser beams), dark fridge cavity against the bulb's warm cone,
+shelf silhouettes kept quiet so the joke survives at thumbnail size.
+Verified by rendering locally and inspecting both the full frame and a
+160×160 downscale.
+
+## Verification
+
+`python3 main.py` → `entry.png 1024x1024`, well under the 1 MiB gate.
